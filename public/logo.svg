@@ -1,10 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>Urban Entertainment</title>
-  <rect width="64" height="64" rx="14" fill="#2f4ac2"/>
-  <!-- Ticket with side notches and a perforation -->
-  <g transform="rotate(-12 32 32)">
-    <path fill="#ff7a59" fill-rule="evenodd" d="M12 20 H52 V28 A4 4 0 0 0 52 36 V44 H12 V36 A4 4 0 0 0 12 28 Z"/>
-    <line x1="38" y1="22.5" x2="38" y2="41.5" stroke="#2f4ac2" stroke-width="2" stroke-dasharray="2.5 2.5"/>
-    <path d="M25 26.5 L26.8 30.2 L30.9 30.8 L27.9 33.6 L28.6 37.6 L25 35.7 L21.4 37.6 L22.1 33.6 L19.1 30.8 L23.2 30.2 Z" fill="#ffffff"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="32" viewBox="0 0 36 32" fill="none"><title>Urban Entertainment</title><path d="M10 0H0V5H10V0Z" fill="#FF2EC8"/><path d="M32 0H22V5H32V0Z" fill="#FF2EC8"/><path d="M10 7H0V12H10V7Z" fill="#FF2EC8"/><path d="M32 7H22V12H32V7Z" fill="#FF2EC8"/><path d="M14 14H4V18H14V14Z" fill="#FF2EC8"/><path d="M36 14H26V18H36V14Z" fill="#FF2EC8"/><path d="M10 20H0V25H10V20Z" fill="#FF2EC8"/><path d="M32 20H22V25H32V20Z" fill="#FF2EC8"/><path d="M32 27H0V32H32V27Z" fill="#FF2EC8"/></svg>
