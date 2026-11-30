@@ -1,8 +1,12 @@
+import { cookies } from "next/headers";
 import Link from "next/link";
-import { currentPass } from "@/lib/age-pass";
-import { event } from "@/lib/event";
+import { currentPass, PASS_LIFETIME_SECONDS } from "@/lib/age-pass";
+import { event, tiers } from "@/lib/event";
+import { getOrder, ORDER_COOKIE } from "@/lib/orders";
 import AgeGate from "./age-gate";
 import { Icon } from "./icons";
+import OrderConfirmation from "./order-confirmation";
+import TicketShop from "./ticket-shop";
 
 const notices: Record<string, string> = {
   required: "Please verify your age first.",
@@ -16,20 +20,24 @@ const sets = [
   { time: "06:00 — open end", artist: "Kalt & Klar", city: "Berlin", genre: "Live hardware set", tag: "Live · Closing", last: true },
 ];
 
-const tiers = [
-  { no: "01 — Early", flag: "41 left", name: "Early Entry", blurb: "For the opening set and the shortest queue.", perks: ["Entry until 00:30", "Mobile ticket, no print"], price: "€16" },
-  { no: "02 — Regular", flag: "Most picked", name: "Regular", blurb: "The full night, whenever you arrive.", perks: ["Entry all night", "One re-entry before 04:00"], price: "€22" },
-  { no: "03 — Night+", name: "Night+", blurb: "All night, fast lane, coat sorted.", perks: ["Entry all night", "Fast lane at the door", "Cloakroom included"], price: "€34" },
-];
-
 const tape1 = "Neon Nights  ✕  Halle Ost Berlin  ✕  12.12.26  ✕  Doors 23:00  ✕";
 const tape2 = "18+ only  ✕  Age check via EU Digital Identity Wallet  ✕  No name. No birthday. Just 18+  ✕";
 
 export default async function Home({ searchParams }: PageProps<"/">) {
   const pass = await currentPass();
-  const age = (await searchParams).age;
-  const notice = typeof age === "string" ? notices[age] : undefined;
-  const ticketsHref = pass ? "/tickets" : "#tickets";
+  const params = await searchParams;
+  const notice = typeof params.age === "string" ? notices[params.age] : undefined;
+  const ticketsHref = "#tickets";
+  // The confirmation opens only in the browser that placed the order.
+  const orderId = typeof params.order === "string" ? params.order : undefined;
+  const order = orderId && (await cookies()).get(ORDER_COOKIE)?.value === orderId ? getOrder(orderId) : undefined;
+  const verifiedAt =
+    pass &&
+    new Date((pass.exp - PASS_LIFETIME_SECONDS) * 1000).toLocaleTimeString("en-GB", {
+      hour: "2-digit",
+      minute: "2-digit",
+      timeZone: "Europe/Berlin",
+    });
 
   return (
     <main>
@@ -124,10 +132,15 @@ export default async function Home({ searchParams }: PageProps<"/">) {
             <span className="mono-m accent">03 /</span>
             <h2 id="tickets-title" className="display-xl">Tickets</h2>
           </div>
-          <p className="chip mono-s secondary">
-            <Icon name={pass ? "check" : "lock"} size={16} />
-            {pass ? "Unlocked · age verified" : "Locked · age check required"}
-          </p>
+          {pass ? (
+            <p className="chip chip-ok mono-s">
+              <Icon name="check" size={16} /> 18+ verified via EU Wallet
+            </p>
+          ) : (
+            <p className="chip mono-s secondary">
+              <Icon name="lock" size={16} /> Locked · age check required
+            </p>
+          )}
         </div>
 
         {notice && !pass && (
@@ -136,53 +149,45 @@ export default async function Home({ searchParams }: PageProps<"/">) {
           </p>
         )}
 
-        <div className="gate-stage">
-          <div className="cards locked" aria-hidden="true">
-            {tiers.map((tier) => (
-              <article key={tier.name} className="ticket-card">
-                <div className="ticket-top">
-                  <div className="ticket-row">
-                    <span className="mono-s tertiary">{tier.no}</span>
-                    {tier.flag && <span className="flag mono-s secondary">{tier.flag}</span>}
+        {pass && verifiedAt ? (
+          <TicketShop verifiedAt={verifiedAt} />
+        ) : (
+          <div className="gate-stage">
+            <div className="cards locked" aria-hidden="true">
+              {tiers.map((tier) => (
+                <article key={tier.name} className="ticket-card">
+                  <div className="ticket-top">
+                    <div className="ticket-row">
+                      <span className="mono-s tertiary">{tier.no}</span>
+                      {"flag" in tier && <span className="flag mono-s secondary">{tier.flag}</span>}
+                    </div>
+                    <h3 className="display-m">{tier.name}</h3>
+                    <p className="body-s secondary">{tier.blurb}</p>
+                    <ul className="perks">
+                      {tier.perks.map((perk) => (
+                        <li key={perk}><Icon name="check" size={16} /> {perk}</li>
+                      ))}
+                    </ul>
                   </div>
-                  <h3 className="display-m">{tier.name}</h3>
-                  <p className="body-s secondary">{tier.blurb}</p>
-                  <ul className="perks">
-                    {tier.perks.map((perk) => (
-                      <li key={perk}><Icon name="check" size={16} /> {perk}</li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="perforation" />
-                <div className="ticket-bottom">
-                  <div>
-                    <p className="price blurred">{tier.price}</p>
-                    <p className="mono-s tertiary">incl. 19% VAT</p>
+                  <div className="perforation" />
+                  <div className="ticket-bottom">
+                    <div>
+                      <p className="price blurred">€{tier.priceEur}</p>
+                      <p className="mono-s tertiary">incl. 19% VAT</p>
+                    </div>
+                    <span className="btn btn-ghost btn-static"><Icon name="lock" size={18} /> Locked</span>
                   </div>
-                  <span className="btn btn-ghost btn-static"><Icon name="lock" size={18} /> Locked</span>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          {pass ? (
-            <div className="nudge">
-              <span className="nudge-icon"><Icon name="check" size={28} /></span>
-              <div className="nudge-copy">
-                <p className="strong">Age verified (18+)</p>
-                <p className="body-s secondary">We did not receive your name or birth date.</p>
-              </div>
-              <Link href="/tickets" className="btn btn-primary btn-lg">
-                Get tickets <Icon name="arrow-right" size={20} />
-              </Link>
+                </article>
+              ))}
             </div>
-          ) : (
             <AgeGate />
-          )}
-        </div>
+          </div>
+        )}
 
         <p className="mono-s tertiary">18+ only. That’s the house rule at {event.venue} — at the door and online.</p>
       </section>
+
+      {order && <OrderConfirmation order={order} />}
     </main>
   );
 }

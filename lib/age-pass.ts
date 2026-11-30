@@ -10,7 +10,7 @@ import { cookies } from "next/headers";
 
 export const PASS_COOKIE = "ue_age_pass";
 export const CHECK_COOKIE = "ue_age_check";
-const PASS_LIFETIME_SECONDS = 30 * 60;
+export const PASS_LIFETIME_SECONDS = 30 * 60;
 
 export const secureCookies = (process.env.APP_URL ?? "").startsWith("https://");
 

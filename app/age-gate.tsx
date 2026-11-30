@@ -88,7 +88,8 @@ export default function AgeGate() {
         if (stopped) return;
         if (body.state === "verified") {
           setState("verified");
-          router.push("/tickets");
+          router.refresh();
+          router.push("/#tickets");
           return;
         }
         if (body.state === "failed" || body.state === "expired") {

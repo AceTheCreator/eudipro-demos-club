@@ -5,9 +5,10 @@ import { Icon } from "./icons";
 import { Logo } from "./logo";
 import "./globals.css";
 
+// Variable font with the optical-size axis: "Big Shoulders Display" in Figma is opsz 72 (globals.css).
 const display = Big_Shoulders({
   subsets: ["latin", "latin-ext"],
-  weight: ["800", "900"],
+  axes: ["opsz"],
   variable: "--font-display",
 });
 const sans = Geist({ subsets: ["latin", "latin-ext"], variable: "--font-sans" });

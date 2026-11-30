@@ -24,5 +24,5 @@ export async function GET(request: Request) {
   const pass = issuePass(checkId);
   cookieStore.set(PASS_COOKIE, pass.value, pass.options);
   cookieStore.delete(CHECK_COOKIE);
-  redirect("/tickets");
+  redirect("/#tickets");
 }
