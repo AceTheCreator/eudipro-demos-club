@@ -436,16 +436,24 @@ select { background: var(--bg-surface); border: 1px solid var(--line-strong); bo
 
 .intro-aside { display: flex; flex-direction: column; align-items: flex-start; }
 .intro-kicker { font: 500 13px/1.4 var(--font-mono-stack); letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); }
-.intro-lead { margin-top: 28px; font-size: clamp(20px, 1.4vw, 26px); line-height: 1.46; letter-spacing: -0.2px; }
-.intro-note { margin-top: 36px; font: 500 12px/1.75 var(--font-mono-stack); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+.intro-lead { margin-top: 24px; font-size: clamp(20px, 1.4vw, 26px); line-height: 1.46; letter-spacing: -0.2px; }
+.intro-test { margin-top: 28px; width: 100%; padding: 18px 20px; border: 1px solid var(--line-strong); border-radius: var(--radius-m); background: rgba(10, 7, 16, 0.45); }
+.intro-test-title { font: 500 12px/1.4 var(--font-mono-stack); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+.intro-test ul { margin-top: 12px; display: grid; gap: 8px; font-size: 16px; line-height: 1.4; }
+.intro-test li { display: flex; gap: 10px; }
+.intro-test b { flex: none; width: 1.1em; color: var(--accent); }
+.intro-test strong { font-weight: 600; }
+.intro-test a { margin-top: 14px; display: inline-flex; align-items: center; gap: 6px; font-size: 15px; color: var(--text-secondary); text-decoration: underline; text-underline-offset: 3px; }
+.intro-test a:hover { color: var(--text-primary); }
+.intro-note { margin-top: 24px; font: 500 12px/1.75 var(--font-mono-stack); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
 .intro-cta {
-  margin-top: 48px; display: inline-flex; align-items: center; gap: 12px;
-  padding: 26px 46px; border-radius: 999px; background: var(--accent); color: var(--accent-on);
+  margin-top: 36px; display: inline-flex; align-items: center; gap: 12px;
+  padding: 24px 44px; border-radius: 999px; background: var(--accent); color: var(--accent-on);
   font: 600 clamp(20px, 1.3vw, 24px)/1 var(--font-sans-stack); letter-spacing: -0.2px;
   box-shadow: 0 16px 48px -10px rgba(255, 46, 199, 0.6); transition: transform 0.15s, box-shadow 0.15s;
 }
 .intro-cta:hover { transform: translateY(-2px); box-shadow: 0 20px 56px -10px rgba(255, 46, 199, 0.75); }
-.intro-links { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px 36px; font-size: 17px; color: var(--text-secondary); }
+.intro-links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px 36px; font-size: 17px; color: var(--text-secondary); }
 .intro-links a { display: inline-flex; align-items: center; gap: 6px; }
 .intro-links a:hover { color: var(--text-primary); }
 .intro-back { display: inline-flex; transform: scaleX(-1); }

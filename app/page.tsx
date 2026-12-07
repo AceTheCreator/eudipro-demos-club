@@ -16,13 +16,14 @@ export default async function Intro() {
   await connection(); // read the URLs at request time, not at build time
   const hubUrl = process.env.DEMO_HUB_URL ?? "http://localhost:3003";
   const nextUrl = process.env.NEXT_DEMO_URL ?? "http://localhost:3002";
+  const govUrl = process.env.DEMO_GOV_URL ?? "http://localhost:3000";
 
   return (
     <main className="intro">
       <div className="intro-beams" aria-hidden="true" />
       <header className="intro-top">
         <Logo href="/" />
-        <p className="intro-step">EUDIPLO demo 01 / 03</p>
+        <p className="intro-step">EUDIPLO demo 02 / 03</p>
       </header>
 
       <div className="intro-body">
@@ -43,6 +44,26 @@ export default async function Intro() {
             Tickets unlock only after one scan with the EU Digital Identity Wallet — the club learns “over 18,” and
             nothing else.
           </p>
+          <div className="intro-test">
+            <p className="intro-test-title">Before you start · a test PID from Demo Government</p>
+            <ul>
+              <li>
+                <b aria-hidden="true">✓</b>
+                <span>
+                  <strong>To pass:</strong> a person aged 18 or over, e.g. “Fill Adult”
+                </span>
+              </li>
+              <li>
+                <b aria-hidden="true">✕</b>
+                <span>
+                  <strong>To fail:</strong> a person under 18, e.g. “Fill Minor”
+                </span>
+              </li>
+            </ul>
+            <a href={govUrl}>
+              Get a test PID at Demo Government <Icon name="arrow-right" size={14} />
+            </a>
+          </div>
           <p className="intro-note">A demonstration experience by Open Elements · Built on EUDIPLO · Not a real club</p>
           <Link href="/club" className="intro-cta">
             Enter the club <Icon name="arrow-right" size={24} />

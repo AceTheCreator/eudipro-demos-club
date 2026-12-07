@@ -10,9 +10,10 @@ npm install
 npm run dev                  # http://localhost:3001
 ```
 
-`/` is the demo intro (demo 01 of 03); the event site is at `/club`.
-`DEMO_HUB_URL` and `NEXT_DEMO_URL` set the intro's links to the demo
-overview and to the next demo (The Pearls).
+`/` is the demo intro (demo 02 of 03); the event site is at `/club`. It
+asks for a test PID from Demo Government: 18 or over to pass, under 18 to
+fail. `DEMO_HUB_URL`, `NEXT_DEMO_URL` and `DEMO_GOV_URL` set its links to
+the demo overview, the next demo (The Pearls) and Demo Government.
 
 ## How the gate works
 
