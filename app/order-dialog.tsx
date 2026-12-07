@@ -11,7 +11,7 @@ export function OrderDialog({ children, labelledBy }: { children: React.ReactNod
   useEffect(() => {
     ref.current?.showModal();
   }, []);
-  const close = () => router.replace("/", { scroll: false });
+  const close = () => router.replace("/club", { scroll: false });
 
   return (
     <dialog ref={ref} className="modal confirmation" aria-labelledby={labelledBy} onClose={close}>
@@ -35,7 +35,7 @@ export function PrintButton() {
 export function BackButton() {
   const router = useRouter();
   return (
-    <button type="button" className="btn btn-primary btn-lg" onClick={() => router.replace("/", { scroll: false })}>
+    <button type="button" className="btn btn-primary btn-lg" onClick={() => router.replace("/club", { scroll: false })}>
       Back to Neon Nights
     </button>
   );

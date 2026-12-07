@@ -15,14 +15,14 @@ export async function GET(request: Request) {
 
   // The check must have been started by this browser.
   if (!checkId || cookieStore.get(CHECK_COOKIE)?.value !== checkId || url.searchParams.has("error") || !responseCode) {
-    redirect("/?age=failed");
+    redirect("/club?age=failed");
   }
 
   const check = await readCheck(checkId, responseCode).catch(() => undefined);
-  if (check?.state !== "verified") redirect("/?age=failed");
+  if (check?.state !== "verified") redirect("/club?age=failed");
 
   const pass = issuePass(checkId);
   cookieStore.set(PASS_COOKIE, pass.value, pass.options);
   cookieStore.delete(CHECK_COOKIE);
-  redirect("/#tickets");
+  redirect("/club#tickets");
 }

@@ -10,6 +10,10 @@ npm install
 npm run dev                  # http://localhost:3001
 ```
 
+`/` is the demo intro (demo 01 of 03); the event site is at `/club`.
+`DEMO_HUB_URL` and `NEXT_DEMO_URL` set the intro's links to the demo
+overview and to the next demo (The Pearls).
+
 ## How the gate works
 
 1. "Verify you're 18+" calls `POST /api/age-check`. The server creates the

@@ -15,7 +15,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
  * server, so the shop cannot be used without a verified wallet. No payment is taken.
  */
 export async function buyTickets(_: CheckoutState, formData: FormData): Promise<CheckoutState> {
-  if (!(await currentPass())) redirect("/?age=required#tickets");
+  if (!(await currentPass())) redirect("/club?age=required#tickets");
 
   const items = tiers.map((tier) => ({ tierId: tier.id as TierId, quantity: Number(formData.get(`qty-${tier.id}`)) }));
   const count = items.reduce((sum, item) => sum + item.quantity, 0);
@@ -51,5 +51,5 @@ export async function buyTickets(_: CheckoutState, formData: FormData): Promise<
     path: "/",
     maxAge: 24 * 3600,
   });
-  redirect(`/?order=${order.id}`);
+  redirect(`/club?order=${order.id}`);
 }

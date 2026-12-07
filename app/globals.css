@@ -386,3 +386,88 @@ select { background: var(--bg-surface); border: 1px solid var(--line-strong); bo
   .modal.confirmation { position: static; box-shadow: none; border: 0; }
   .modal::backdrop, .confirmation-close, .confirmation-actions { display: none; }
 }
+
+/* Intro (/): what the demo shows, then into the club */
+.intro {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: 100svh; display: flex; flex-direction: column;
+  --intro-gutter: clamp(20px, 5vw, 96px);
+  padding: clamp(24px, 4vw, 72px) var(--intro-gutter) clamp(110px, 8vw, 150px);
+  background:
+    radial-gradient(70% 70% at 88% 105%, rgba(190, 40, 190, 0.55), transparent 70%),
+    radial-gradient(60% 60% at 35% 110%, rgba(110, 25, 120, 0.45), transparent 70%),
+    linear-gradient(160deg, var(--bg-base) 35%, #1c0b26 100%);
+}
+.intro-beams {
+  position: absolute; z-index: -1; inset: 0; pointer-events: none;
+  background: conic-gradient(from 180deg at 87% -4%,
+    transparent 0deg 12deg, rgba(255, 46, 200, 0.16) 12deg 17deg, transparent 17deg 22deg,
+    rgba(255, 46, 200, 0.1) 22deg 31deg, transparent 31deg 38deg, rgba(255, 46, 200, 0.22) 38deg 41deg,
+    transparent 41deg 50deg, rgba(255, 46, 200, 0.08) 50deg 62deg, transparent 62deg 78deg,
+    rgba(255, 46, 200, 0.07) 78deg 84deg, transparent 84deg);
+  filter: blur(2px);
+  -webkit-mask: linear-gradient(to bottom, #000 20%, transparent 85%);
+  mask: linear-gradient(to bottom, #000 20%, transparent 85%);
+}
+.intro-top .logo { zoom: 1.33; }
+.intro-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
+.intro-step { font: 500 14px/1.4 var(--font-mono-stack); letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); padding-top: 14px; }
+
+.intro-body {
+  flex: 1; display: grid; align-items: center; gap: clamp(32px, 6vw, 120px);
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 490px);
+  padding-top: clamp(24px, 2.5vw, 40px);
+}
+/* NIGHTS spans 2.56em, so 39% of the column width fits it exactly. */
+.intro-title-box { container-type: inline-size; }
+.intro-title {
+  position: relative; display: flex; flex-direction: column;
+  font: 900 min(39cqi, 430px)/0.76 var(--font-display-stack); text-transform: uppercase; letter-spacing: -0.005em;
+}
+.intro-neon { position: relative; z-index: 1; color: var(--text-primary); text-shadow: 0.016em 0.016em 0 var(--accent); }
+.intro-nights { margin-top: -0.09em; color: transparent; -webkit-text-stroke: max(2px, 0.006em) var(--accent); }
+.intro-badge {
+  position: absolute; z-index: 2; left: 1.98em; top: 0.11em; width: 0.395em; aspect-ratio: 1;
+  display: grid; place-content: center; justify-items: center; border-radius: 50%;
+  background: var(--accent); color: var(--accent-on); transform: rotate(8deg);
+}
+.intro-badge span { font: 900 0.19em/0.9 var(--font-display-stack); letter-spacing: -0.02em; }
+.intro-badge small { font: 500 max(9px, 0.022em)/1 var(--font-mono-stack); letter-spacing: 0.2em; }
+
+.intro-aside { display: flex; flex-direction: column; align-items: flex-start; }
+.intro-kicker { font: 500 13px/1.4 var(--font-mono-stack); letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); }
+.intro-lead { margin-top: 28px; font-size: clamp(20px, 1.4vw, 26px); line-height: 1.46; letter-spacing: -0.2px; }
+.intro-note { margin-top: 36px; font: 500 12px/1.75 var(--font-mono-stack); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+.intro-cta {
+  margin-top: 48px; display: inline-flex; align-items: center; gap: 12px;
+  padding: 26px 46px; border-radius: 999px; background: var(--accent); color: var(--accent-on);
+  font: 600 clamp(20px, 1.3vw, 24px)/1 var(--font-sans-stack); letter-spacing: -0.2px;
+  box-shadow: 0 16px 48px -10px rgba(255, 46, 199, 0.6); transition: transform 0.15s, box-shadow 0.15s;
+}
+.intro-cta:hover { transform: translateY(-2px); box-shadow: 0 20px 56px -10px rgba(255, 46, 199, 0.75); }
+.intro-links { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px 36px; font-size: 17px; color: var(--text-secondary); }
+.intro-links a { display: inline-flex; align-items: center; gap: 6px; }
+.intro-links a:hover { color: var(--text-primary); }
+.intro-back { display: inline-flex; transform: scaleX(-1); }
+
+.intro-tape {
+  position: absolute; left: -2%; right: -2%; bottom: -10px; z-index: 3;
+  padding: 18px 0; background: var(--accent); color: var(--accent-on); overflow: hidden;
+  transform: rotate(1.8deg);
+  font: 500 clamp(13px, 0.9vw, 16px)/1 var(--font-mono-stack); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap;
+}
+.intro-tape-track { display: inline-flex; animation: intro-tape 40s linear infinite; }
+.intro-tape b { font-weight: 400; margin: 0 1.1em; }
+@keyframes intro-tape { to { transform: translateX(-50%); } }
+
+@media (max-width: 999px) {
+  .intro-body { grid-template-columns: minmax(0, 1fr); align-items: start; padding-top: 40px; }
+  .intro-aside { max-width: 560px; padding-bottom: 24px; }
+}
+@media (max-width: 560px) {
+  .intro-top .logo { zoom: 1; }
+  .intro-step { font-size: 10px; letter-spacing: 0.12em; padding-top: 6px; white-space: nowrap; }
+  .intro-cta { padding: 20px 32px; }
+  .intro-lead { margin-top: 20px; }
+  .intro-note, .intro-cta, .intro-links { margin-top: 28px; }
+}
